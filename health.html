@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Insurance Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .detail-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      width: 700px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    h2 {
+      color: #1e3c72;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .description {
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .description p {
+      margin: 12px 0;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2a5298;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #1e3c72, #0f2027);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-links">
+    <a href="online insurancy project .html">Home</a>
+    <a href="plans.html">Plans</a>
+    <a href="payments.html">Payments</a>
+  </div>
+
+  <div class="detail-card">
+    <h2>Health Insurance</h2>
+    <div class="description">
+      <p>Our Health Insurance plan provides <strong>comprehensive coverage</strong> for you and your family. It includes hospitalization expenses, doctor consultations, diagnostic tests, and emergency medical support.</p>
+      <p>Enjoy <strong>cashless treatment</strong> at partner hospitals, ensuring you never have to worry about upfront payments during emergencies.</p>
+      <p>We also provide <strong>preventive care benefits</strong>, annual health check-ups, and wellness programs to keep you healthy year-round.</p>
+      <p>Coverage extends to <strong>critical illnesses</strong> such as cancer, heart disease, and more, giving you financial protection during life’s toughest challenges.</p>
+      <p>With 24/7 customer assistance, easy claim processes, and digital access to your policy, this plan is designed to be simple, reliable, and stress-free.</p>
+    </div>
+    <p class="price">₹5000 per year</p>
+    <button onclick="buyPlan()">Pay Now</button>
+  </div>
+
+  <script>
+    function buyPlan() {
+      localStorage.setItem("selectedPlan", "Health Insurance");
+      localStorage.setItem("planAmount", "5000");
+      window.location.href = "payments.html";
+    }
+  </script>
+
+
+</body>
+</html>

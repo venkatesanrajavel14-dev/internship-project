@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsureSafe | Insurance Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <style>
+    :root {
+      --navy: #0f2f4f;
+      --blue: #1b6fb8;
+      --accent: #ff7a1a;
+      --bg: #f3f7fb;
+      --text: #223142;
+      --muted: #607086;
+      --card: #ffffff;
+      --shadow: 0 16px 40px rgba(15, 47, 79, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f7fbff 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      background: linear-gradient(90deg, var(--navy), var(--blue));
+      color: white;
+      box-shadow: 0 10px 30px rgba(15, 47, 79, 0.18);
+    }
+    nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .nav-links a {
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .hero {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3.5rem 1.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .hero-card, .side-card {
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card {
+      padding: 2rem;
+    }
+    .hero-card h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 0.8rem;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+    .hero-card p {
+      margin: 0 0 1.2rem;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.15rem;
+      border-radius: 999px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: white; box-shadow: 0 10px 22px rgba(255, 122, 26, 0.25); }
+    .btn-secondary { background: #e8f1fb; color: var(--navy); }
+
+    .side-card {
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+    .mini-stat {
+      border: 1px solid #e3ebf4;
+      border-radius: 16px;
+      padding: 0.95rem 1rem;
+      background: #fbfdff;
+    }
+    .mini-stat strong { display: block; color: var(--navy); font-size: 1.05rem; }
+
+    .features {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #eff4fa;
+      flex: 1 1 280px;
+      max-width: 320px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 18px 42px rgba(15, 47, 79, 0.16); }
+    .card h3 { margin-top: 0; color: var(--navy); }
+    .card p { margin-bottom: 0; color: var(--muted); }
+    .card .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: #e8f1fb;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      max-width: 1180px;
+      margin: 0 auto 1rem;
+      padding: 0 1.25rem;
+      font-size: 1.35rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 27, 44, 0.65);
+      padding: 1rem;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background: white;
+      width: min(560px, 100%);
+      border-radius: 20px;
+      padding: 1.3rem 1.4rem 1.5rem;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.2s ease;
+    }
+    .close-btn {
+      float: right;
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      color: #8b99a8;
+    }
+    .close-btn:hover { color: var(--navy); }
+    .modal-content h2 { margin-top: 0; color: var(--navy); }
+    .modal-buttons { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1rem; }
+    .modal-buttons button { padding: 0.75rem 1rem; border: none; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    .details-btn { background: var(--blue); color: white; }
+    .close-modal-btn { background: #e8eef5; color: var(--navy); }
+
+    footer {
+      margin-top: 2rem;
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 1.2rem 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      document.body.classList.add("guest-view");
+    }
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "login.html";
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = "flex";
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+    }
+
+    function goToDetails(page) {
+      window.location.href = page;
+    }
+
+    window.onclick = function(event) {
+      if (event.target.classList.contains("modal")) {
+        event.target.style.display = "none";
+      }
+    }
+  </script>
+
+  <header class="py-3">
+    <nav class="container-fluid d-flex justify-content-between align-items-center px-4 flex-wrap">
+      <a class="brand text-white fw-bold fs-4 me-3" href="#">InsureSafe</a>
+      <div class="nav-links d-flex flex-wrap gap-2">
+        <a class="text-white px-3 py-2 rounded-pill" href="plans.html">Plans</a>
+        <a class="text-white px-3 py-2 rounded-pill" href="claims.html">Claims</a>
+        <a class="text-white px-3 py-2 rounded-pill" href="profile page.html">Profile</a>
+        <a class="text-white px-3 py-2 rounded-pill" href="login.html">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h1 class="display-5 fw-bold">Protect your future with confidence</h1>
+        <p class="lead">Choose trustworthy health, life, and vehicle coverage with simple plans built for everyday life.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="window.location.href='plans.html'">Explore Plans</button>
+          <button class="btn btn-secondary" onclick="window.location.href='claims.html'">Track Claims</button>
+        </div>
+      </div>
+      <div class="side-card">
+        <div class="mini-stat">
+          <strong>24/7 Claim Support</strong>
+          Quick help whenever you need it most.
+        </div>
+        <div class="mini-stat">
+          <strong>Flexible Coverage</strong>
+          Tailored options for families, professionals, and drivers.
+        </div>
+        <div class="mini-stat">
+          <strong>Fast Approval</strong>
+          Easy onboarding with transparent pricing.
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Popular Insurance Options</h2>
+    <section class="features">
+      <div class="card shadow-sm" onclick="openModal('healthModal')">
+        <span class="badge">Best for Families</span>
+        <h3 class="h4">Health Insurance</h3>
+        <p>Complete protection for medical emergencies, checkups, and everyday wellbeing.</p>
+      </div>
+      <div class="card shadow-sm" onclick="openModal('lifeModal')">
+        <span class="badge">Secure Future</span>
+        <h3 class="h4">Life Insurance</h3>
+        <p>Secure your loved ones with dependable plans that grow with your goals.</p>
+      </div>
+      <div class="card shadow-sm" onclick="openModal('vehicleModal')">
+        <span class="badge">Road Protection</span>
+        <h3 class="h4">Vehicle Insurance</h3>
+        <p>Stay protected on the road with assistance, repair support, and rapid claims.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-3">
+    <p class="mb-0">&copy; 2026 InsureSafe. All rights reserved.</p>
+  </footer>
+
+  <div id="healthModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('healthModal')">&times;</span>
+      <h2>Health Insurance</h2>
+      <p>Our Health Insurance plan provides comprehensive coverage for you and your family. It includes hospitalization expenses, doctor consultations, diagnostic tests, and emergency medical support.</p>
+      <p>Enjoy cashless treatment at partner hospitals and preventive care benefits with annual health check-ups.</p>
+      <p><strong>₹5000 per year</strong></p>
+      <div class="modal-buttons">
+        <button class="details-btn" onclick="goToDetails('health.html')">View Full Details</button>
+        <button class="close-modal-btn" onclick="closeModal('healthModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lifeModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('lifeModal')">&times;</span>
+      <h2>Life Insurance</h2>
+      <p>Our Life Insurance plan is designed to provide financial security for your loved ones. It covers natural and accidental causes with flexible options to suit your lifestyle and financial goals.</p>
+      <p>Benefits include tax savings, guaranteed payouts, and optional riders for critical illness or disability coverage.</p>
+      <p><strong>₹8000 per year</strong></p>
+      <div class="modal-buttons">
+        <button class="details-btn" onclick="goToDetails('life.html')">View Full Details</button>
+        <button class="close-modal-btn" onclick="closeModal('lifeModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="vehicleModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('vehicleModal')">&times;</span>
+      <h2>Vehicle Insurance</h2>
+      <p>Our Vehicle Insurance plan offers comprehensive protection for your car or bike. It covers damages from accidents, theft, fire, and natural disasters.</p>
+      <p>Enjoy roadside assistance services and cashless claim facilities at partner garages with quick claim settlement.</p>
+      <p><strong>₹3000 per year</strong></p>
+      <div class="modal-buttons">
+        <button class="details-btn" onclick="goToDetails('vechical.html')">View Full Details</button>
+        <button class="close-modal-btn" onclick="closeModal('vehicleModal')">Close</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

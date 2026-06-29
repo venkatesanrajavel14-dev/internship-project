@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance Portal - Claims</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      width: 450px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .card h2 {
+      text-align: center;
+      color: #004080;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: #004080;
+      box-shadow: 0 0 8px rgba(0,64,128,0.4);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #004080;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      animation: bounce 2s infinite;
+    }
+
+    button:hover {
+      background: #003060;
+      transform: scale(1.05);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      animation: fadeIn 0.6s ease forwards;
+      text-align: center;
+    }
+
+    .nav-links {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .nav-links a {
+      color: #004080;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Claims Card -->
+  <div class="card">
+    <h2>Submit a Claim</h2>
+    <form id="claimForm">
+      <div class="form-group">
+        <label for="policyNumber">Policy Number</label>
+        <input type="text" id="policyNumber" required title="Enter your policy number" placeholder="e.g. POL123456">
+      </div>
+      <div class="form-group">
+        <label for="claimType">Claim Type</label>
+        <select id="claimType" required title="Select the type of claim">
+          <option value="">-- Select Type --</option>
+          <option value="Health">Health</option>
+          <option value="Life">Life</option>
+          <option value="Vehicle">Vehicle</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" rows="4" required title="Describe the claim" placeholder="Provide details about the incident..."></textarea>
+      </div>
+      <div class="form-group">
+        <label for="document">Upload Document</label>
+        <input type="file" id="document" accept=".pdf,.jpg,.png" title="Upload supporting document (PDF, JPG, PNG)">
+      </div>
+      <button type="submit">Submit Claim</button>
+    </form>
+
+    <div class="nav-links">
+      <a href="online insurancy project .html">Home</a>
+      <a href="login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="successModal">
+    <div class="modal-content">
+      <h3>Claim Submitted!</h3>
+      <p>Your claim has been recorded successfully.</p>
+    </div>
+  </div>
+
+  <script>
+    // 🚨 Check login status
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+      alert("You must register or login first!");
+      window.location.href = "register.html";
+    }
+
+    const form = document.getElementById("claimForm");
+    const modal = document.getElementById("successModal");
+
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      modal.style.display = "flex";
+      setTimeout(() => { modal.style.display = "none"; }, 2500);
+    });
+  </script>
+
+</body>
+</html>

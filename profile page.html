@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .profile-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      width: 400px;
+      text-align: center;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 4px solid #2a5298;
+      box-shadow: 0 0 15px rgba(42,82,152,0.4);
+    }
+
+    h2 {
+      margin: 10px 0;
+      color: #1e3c72;
+    }
+
+    p {
+      margin: 5px 0;
+      color: #555;
+    }
+
+    .info-box {
+      background: #f5f7fa;
+      padding: 15px;
+      border-radius: 12px;
+      margin: 15px 0;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.05);
+      text-align: left;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #1e3c72, #0f2027);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <img src="https://via.placeholder.com/120" alt="Profile Picture" class="profile-pic">
+    <h2>Venkatesan</h2>
+    <p>Email: venkat@example.com</p>
+    <p>Phone: +91 98765 43210</p>
+
+    <div class="info-box">
+      <p><strong>Plan:</strong> Health Insurance</p>
+      <p><strong>Member Since:</strong> June 2026</p>
+      <p><strong>Status:</strong> Active</p>
+    </div>
+
+    <button class="btn" onclick="window.location.href='online insurancy project .html'">Back to Home</button>
+    <button class="btn" onclick="window.location.href='claims.html'">View Claims</button>
+  </div>
+
+</body>
+</html>

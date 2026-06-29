@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Insurance Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .detail-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      width: 700px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    h2 {
+      color: #1e3c72;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .description {
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .description p {
+      margin: 12px 0;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2a5298;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #1e3c72, #0f2027);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-links">
+    <a href="online insurancy project .html">Home</a>
+    <a href="plans.html">Plans</a>
+    <a href="payments.html">Payments</a>
+  </div>
+
+  <div class="detail-card">
+    <h2>Life Insurance</h2>
+    <div class="description">
+      <p>Our Life Insurance plan is designed to provide <strong>financial security</strong> for your loved ones in case of unforeseen events. It ensures that your family is protected and supported even when you are not around.</p>
+      <p>This plan covers <strong>natural and accidental causes</strong>, offering flexible options to suit your lifestyle and financial goals. You can choose between term plans, whole life coverage, or investment-linked policies.</p>
+      <p>Benefits include <strong>tax savings</strong>, guaranteed payouts, and optional riders such as critical illness or disability coverage. These add-ons give you more control and peace of mind.</p>
+      <p>With easy claim processes, digital policy management, and 24/7 customer support, our Life Insurance plan is built to be reliable, transparent, and stress-free.</p>
+      <p>Secure your family’s future today with a plan that grows with you and adapts to your changing needs.</p>
+    </div>
+    <p class="price">₹8000 per year</p>
+    <button onclick="buyPlan()">Pay Now</button>
+  </div>
+
+  <script>
+    function buyPlan() {
+      localStorage.setItem("selectedPlan", "Life Insurance");
+      localStorage.setItem("planAmount", "8000");
+      window.location.href = "payments.html";
+    }
+  </script>
+
+
+</body>
+</html>

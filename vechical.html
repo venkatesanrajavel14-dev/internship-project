@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vehicle Insurance Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .detail-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      width: 700px;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    h2 {
+      color: #1e3c72;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .description {
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .description p {
+      margin: 12px 0;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #2a5298;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #1e3c72, #0f2027);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-links {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="nav-links">
+    <a href="online insurancy project .html">Home</a>
+    <a href="plans.html">Plans</a>
+    <a href="payments.html">Payments</a>
+  </div>
+
+  <div class="detail-card">
+    <h2>Vehicle Insurance</h2>
+    <div class="description">
+      <p>Our Vehicle Insurance plan offers <strong>comprehensive protection</strong> for your car or bike. It covers damages from accidents, theft, fire, and natural disasters, ensuring you are financially secure in any situation.</p>
+      <p>Enjoy <strong>roadside assistance</strong> services, including towing, fuel delivery, and on-the-spot repairs, so you’re never stranded during emergencies.</p>
+      <p>We provide <strong>cashless claim facilities</strong> at partner garages, making the repair process smooth and hassle-free.</p>
+      <p>Additional benefits include coverage for <strong>third-party liability</strong>, personal accident protection for the driver, and optional add-ons like zero depreciation cover and engine protection.</p>
+      <p>With quick claim settlement, digital policy management, and 24/7 customer support, our Vehicle Insurance plan is designed to keep you driving with confidence and peace of mind.</p>
+    </div>
+    <p class="price">₹3000 per year</p>
+    <button onclick="buyPlan()">Pay Now</button>
+  </div>
+
+  <script>
+    function buyPlan() {
+      localStorage.setItem("selectedPlan", "Vehicle Insurance");
+      localStorage.setItem("planAmount", "3000");
+      window.location.href = "payments.html";
+    }
+  </script>
+
+
+</body>
+</html>
